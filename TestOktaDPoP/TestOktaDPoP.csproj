@@ -1,0 +1,47 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <UserSecretsId>0a305d08-fb01-49d0-ad79-187355068aa4</UserSecretsId>
+    <OktaSdkVer Condition="'$(OktaSdkVer)' == ''">10.0.2</OktaSdkVer>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="System.Linq.Async" Version="7.0.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+  </ItemGroup>
+
+    <ItemGroup Condition="!Exists('..\..\okta-sdk-dotnet\src\Okta.Sdk\Okta.Sdk.csproj')">
+        <PackageReference Include="Okta.Sdk" Version="$(OktaSdkVer)" />
+    </ItemGroup>
+
+    <ItemGroup Condition="Exists('..\..\okta-sdk-dotnet\src\Okta.Sdk\Okta.Sdk.csproj')">
+        <ProjectReference Include="..\..\okta-sdk-dotnet\src\Okta.Sdk\Okta.Sdk.csproj" />
+    </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Properties\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

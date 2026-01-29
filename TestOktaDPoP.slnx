@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../okta-sdk-dotnet/src/Okta.Sdk/Okta.Sdk.csproj" />
+  <Project Path="TestOktaDPoP/TestOktaDPoP.csproj" />
+</Solution>
